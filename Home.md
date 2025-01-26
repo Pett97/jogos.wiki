@@ -1,46 +1,131 @@
-# 📝 espero que esteja tudo bem contigo ! 🚀
 
-Esse projeto foi criado para quem está começando a aprender programação. Aqui você pode **clonar, modificar e expandir** funcionalidades tanto no **front-end** quanto no **back-end**. Fique à vontade para fazer contribuições e experimentos!
+## Endpoints da API
 
-## 📋 O que você vai precisar para rodar o projeto?
+### Gêneros
+- **Criar um Gênero:**
+  ```
+  POST http://localhost/api/generos/create
+  ```
+- **Deletar um Gênero:**
+  ```
+  DELETE http://localhost/api/generos/delete/{id}
+  ```
+- **Obter um Gênero:**
+  ```
+  GET http://localhost/api/generos/get/{id}
+  ```
+- **Listar todos os Gêneros:**
+  ```
+  GET http://localhost/api/generos/list
+  ```
+- **Atualizar um Gênero:**
+  ```
+  PUT http://localhost/api/generos/update/{id}
+  ```
 
-- **Docker** – Para gerenciar os containers do ambiente de desenvolvimento.
-- **PHP Composer** – Para gerenciar as dependências PHP.
-- **Node.js** – Para as dependências do front-end e ferramentas como o Webpack.
+### Jogos
+- **Criar um Jogo:**
+  ```
+  POST http://localhost/api/jogos/create
+  ```
+- **Deletar um Jogo:**
+  ```
+  DELETE http://localhost/api/jogos/delete/{id}
+  ```
+- **Obter um Jogo:**
+  ```
+  GET http://localhost/api/jogos/get/{id}
+  ```
+- **Listar todos os Jogos:**
+  ```
+  GET http://localhost/api/jogos/list
+  ```
+- **Atualizar um Jogo:**
+  ```
+  PUT http://localhost/api/jogos/update/{id}
+  ```
 
-## 💡 Sugestões de Melhoria no Front-End
+### Usuários
+- **Criar um Usuário:**
+  ```
+  POST http://localhost/api/user/create
+  ```
+  **Modelo de Envio:**
+  ```json
+  {
+      "name": "bianca",
+      "email": "bianca@gmail.com",
+      "password": "91241506",
+      "password_confirmation": "91241506"
+  }
+  ```
+  **Retorno:**
+  ```json
+  {
+      "message": "Usuario Criado Com sucesso",
+      "user": {
+          "name": "bianca",
+          "id_user": 3,
+          "token": "2|lqJ3VT14zV1VB2INkMNKBTk3Zu5mk9UalmKLdG5U7239b10c"
+      }
+  }
+  ```
 
-O layout do front está funcional, mas já está um pouco datado. Aqui estão algumas sugestões para modernizar o visual e melhorar a experiência do usuário:
+- **Login do Usuário:**
+  ```
+  POST http://localhost/api/user/login
+  ```
 
-- **Trocar o framework CSS**:
-  - **Materialize** foi utilizado no projeto, mas você pode substituir por um framework mais atual, como **Bootstrap**, **Bulma** ou **Miligram**.
-  
-- **Implementar uma SPA (Single Page Application)** com frameworks modernos, como:
-  - **React** ou **Angular**.
-  
-- **Criar um layout responsivo**:
-  - Certifique-se de que o site se adapta bem em dispositivos móveis, utilizando grid systems como o do **Bootstrap** ou **CSS Flexbox/Grid**.
+- **Logout do Usuário:**
+  ```
+  POST http://localhost/api/user/logout
+  ```
 
-## ⚙️ Sugestões de Melhoria no Back-End
+### Listar Jogos
+- **Listar todos os Jogos:**
+  ```
+  GET http://localhost/api/jogos/list
+  ```
+  **Exemplo de Retorno:**
+  ```json
+  [
+      {
+          "id": 1,
+          "nome": "DOKI DOKI",
+          "id_genero": 1,
+          "created_at": null,
+          "updated_at": null
+      },
+      {
+          "id": 2,
+          "nome": "GOF OF WAR",
+          "id_genero": 2,
+          "created_at": null,
+          "updated_at": null
+      },
+      {
+          "id": 3,
+          "nome": "DOTA 2",
+          "id_genero": 3,
+          "created_at": null,
+          "updated_at": null
+      },
+      {
+          "id": 4,
+          "nome": "DOKI DOKI",
+          "id_genero": 8,
+          "created_at": null,
+          "updated_at": null
+      }
+  ]
+  ```
 
-O back-end já possui a estrutura básica, mas aqui estão algumas melhorias que você pode implementar:
+---
 
-- **Testes para o Model `Jogos` e Controller**:
-  - Adicione **testes unitários** e de **integração** para garantir a estabilidade do código.
-  
-- **Ajustar a Conexão com o Banco de Dados**:
-  - Configure o acesso ao banco de dados a partir do seu PC ou ferramentas como **phpMyAdmin** ou **MySQL Workbench**.
+### Observações:
+- Caso encontre problemas, certifique-se de que todos os passos acima foram seguidos corretamente.
+- Consulte a documentação oficial do Laravel e do Laravel Sail para solução de problemas.
 
-- **Melhorar a Autenticação**:
-  - A autenticação atual usa o **Laravel Sanctum**, mas há oportunidades de melhorar a implementação, principalmente no que diz respeito à **segurança** e **fluxo de login**.
+---
 
-## 🎯 Por que mexer com este projeto?
-
-Esse repositório é uma excelente oportunidade para quem quer aprender **programação back-end**, **front-end**, ou **integração de sistemas**. Ao contribuir para esse projeto, você:
-
-- Vai aprender **boas práticas** de desenvolvimento.
-- Vai se familiarizar com **fluxos de trabalho reais** em um projeto de "produção".
-- Pode experimentar e **errar sem medo** (isso é parte do aprendizado!).
-- Está sendo desafiado a entender **toda a arquitetura de uma aplicação web**: desde a **autenticação** até o **front-end**.
-
-Aqui, todos começam de algum lugar, e esse **lugar é o início da jornada**. Aproveite a oportunidade de praticar, aprender e crescer como desenvolvedor!
+**Divirta-se explorando o projeto Jogos!**
